@@ -1,0 +1,48 @@
+# Gabriel Leon
+# This program will simulate a survival game with branching paths
+
+def caculate_outcome(supplies, event_type):
+    """Adjusts the supplies based on the event type and returns the updated supplies."""
+    if event_type == "storm":
+        supplies -= 10
+    elif event_type == "Injury":
+        supplies -= 5
+    elif event_type == "find_food":
+        supplies += 15
+    elif event_type == "trade":
+        supplies += 5
+    return supplies
+def play_game():
+    supplies = 50
+    print(f"Starting journey with {supplies} supplies.")
+
+    choices = ["river", "mountain", "forest"]
+    for stage in choices:
+        print(f"\nYou are at the {stage}.")
+        decision = input("Do you want to go left or right? (left/right): ").strip().lower()
+
+        if decision == "left":
+            event = "storm"
+        elif decision == "right":
+            event = "find_food"
+        else:
+            print("Invalid choice, you lose supplies due to indecision.")
+            event = "Injury"
+
+        supplies = caculate_outcome(supplies, event)
+        print(f"After the {event}, you have {supplies} supplies left.")
+
+        if supplies <= 0:
+            print("You have run out of supplies and lost the game.")
+            return
+
+        final_decision = input("Do you want to continue or quit? (continue/quit): ").strip().lower()
+        if final_decision == "quit":
+            print("You have chosen to quit the game. Goodbye!")
+            return
+
+    print(f"You survived the journey with {supplies} supplies!")
+
+
+if __name__ == "__main__":
+    play_game()
